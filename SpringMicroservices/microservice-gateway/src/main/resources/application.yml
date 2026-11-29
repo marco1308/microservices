@@ -1,0 +1,35 @@
+
+server:
+  port: 8080
+
+spring:
+  config:
+    import: optional:configserver:http://localhost:8888
+
+  application:
+    name: msvc-gateway
+
+  cloud:
+    gateway:
+      server:
+        webflux:
+          discovery:
+            locator:
+              enabled: true
+              lower-case-service-id: true
+
+          routes:
+            - id: student
+              uri: lb://msvc-student
+              predicates:
+                - Path=/api/student/**
+
+            - id: course
+              uri: lb://msvc-course
+              predicates:
+                - Path=/api/course/**
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/

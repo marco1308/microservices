@@ -29,7 +29,7 @@ public class StudentController {
         return ResponseEntity.ok(studentService.findById(id));
     }
 
-    @GetMapping("/search-by-course/{id}")
+    @GetMapping("/search-by-course/{idCourse}")
     public ResponseEntity<?> findByCourseId(@PathVariable Long idCourse) {
         return ResponseEntity.ok(studentService.findByIdCourse(idCourse));
     }
