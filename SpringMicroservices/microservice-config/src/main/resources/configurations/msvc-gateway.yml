@@ -1,0 +1,30 @@
+eureka:
+  client:
+    register-with-eureka: false
+
+server:
+  port: 8080
+
+spring:
+  application:
+    name: msvc-gateway
+
+  cloud:
+    gateway:
+      server:
+        webflux:
+          discovery:
+            locator:
+              enabled: true
+              lower-case-service-id: true
+
+          routes:
+            - id: student
+              uri: lb://msvc-student
+              predicates:
+                - Path=/api/student/**
+
+            - id: course
+              uri: lb://msvc-course
+              predicates:
+                - Path=/api/course/**
